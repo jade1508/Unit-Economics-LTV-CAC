@@ -7,6 +7,7 @@ Built on a synthetic public dataset to demonstrate the method
 
 <img width="1293" height="702" alt="image" src="https://github.com/user-attachments/assets/c21ff2af-f39b-407d-ba1e-0a69b631775d" />
 
+
 **What it does**
 
 1. **Replaces revenue-based, blended metrics with contribution-margin economics:** a margin ladder (CM1 after COGS, CM2 after payment fees, shipping, packaging and returns), LTV on CM2, and CAC and LTV:CAC **by acquisition channel**.
