@@ -157,8 +157,7 @@ Run in this order (all files are in [`sql/`](sql/)):
 <img width="1305" height="723" alt="image" src="https://github.com/user-attachments/assets/9296d8ac-d393-4a80-b67a-9b531bfbb10d" />
 
 **FX Impact**
-<img width="1311" height="731" alt="image" src="https://github.com/user-attachments/assets/9bb71440-c5b5-4e4b-8037-1f811094c32d" />
-
+<img width="1303" height="725" alt="image" src="https://github.com/user-attachments/assets/dee79f6f-c61a-4d4f-b5d7-997008f69521" />
 
 All pages share a left panel with the currency slicer (single-select, default `EUR_CONSTANT`) and a dynamic label showing the range of mature cohorts behind the numbers (measure `Mature Cohort Range`). The last mature cohort is **Oct 2025**: with data to Oct 2026, it is the newest cohort with a full 12-month window.
 
