@@ -3,7 +3,7 @@ Built on a synthetic public dataset to demonstrate the method
 
 > **Most dashboards show revenue per customer. This one shows whether each acquired customer actually pays back, on contribution margin, by channel and cohort, in a currency that does not distort the comparison.**
 
-▶️ **Demo (screen recording):** _add link later_ · the Power BI dashboard with live filters and the Make.com workflow running end to end.
+▶️ **Demo (screen recording):** (https://youtu.be/ZA1QFN8KNAs) · the Power BI dashboard with live filters and the Make.com workflow running end to end.
 
 <img width="1293" height="702" alt="image" src="https://github.com/user-attachments/assets/c21ff2af-f39b-407d-ba1e-0a69b631775d" />
 
