@@ -156,7 +156,9 @@ Run in this order (all files are in [`sql/`](sql/)):
 **What-If Simulator**
 <img width="1305" height="723" alt="image" src="https://github.com/user-attachments/assets/9296d8ac-d393-4a80-b67a-9b531bfbb10d" />
 
-**FX Impact**<img width="1307" height="727" alt="image" src="https://github.com/user-attachments/assets/e073fc86-7e29-4846-a061-e2c442d0ea55" />
+**FX Impact**
+<img width="1311" height="731" alt="image" src="https://github.com/user-attachments/assets/9bb71440-c5b5-4e4b-8037-1f811094c32d" />
+
 
 All pages share a left panel with the currency slicer (single-select, default `EUR_CONSTANT`) and a dynamic label showing the range of mature cohorts behind the numbers (measure `Mature Cohort Range`). The last mature cohort is **Oct 2025**: with data to Oct 2026, it is the newest cohort with a full 12-month window.
 
@@ -204,31 +206,12 @@ Tables loaded (BigQuery connector, Import mode): `fct_channel_scorecard`, `fct_c
 
 - **Cards:** net revenue of the mature cohorts (12-month window) at actual vs constant FX, and the FX effect in € and %. They are labelled *All-time* because they use the scorecard and ignore the month slicer. A positive effect means the dollar was on average stronger in the months the revenue was earned than at the constant base rate (0.8634 EUR per USD).
 - **Rate line:** EUR per USD by month, actual vs constant base rate, from `dim_fx_month`; follows the month slicer.
-- **CM2 at actual vs constant FX by cohort month:** clustered columns plus the FX effect in % as a dotted line with data labels. The relationship `dim_fx_month` → `fct_channel_unit_economics` lets the month slicer and the channel slicer filter it. Each bar is the 12-month CM2 of one acquisition cohort, converted month by month, so the FX effect at a cohort month reflects the rates of the following 12 months, not of the cohort month itself. That is why the effect is +6% to +10% for cohorts acquired in early 2024 and turns slightly negative (−0.4% to −1.1%) for 2025 cohorts, when the euro was back near the base rate.
-- **Ratios:** under constant currency LTV:CAC equals the USD ratio; the gap to actual comes only from paying CAC in one month and earning margin over the next twelve. In the latest run it is 0.1 to 0.5%, so FX moves revenue and CM2 noticeably but barely moves the ratios.
+- **LTV per Customer at actual vs constant FX by cohort month:** clustered columns plus the FX effect in % as a dotted line with data labels. The relationship `dim_fx_month` → `fct_channel_unit_economics` lets the month slicer and the channel slicer filter it. Each bar is the LTV per customer of one acquisition cohort, converted month by month, so the FX effect at a cohort month reflects the rates of the following 12 months, not of the cohort month itself. That is why the effect is +6% to +10% for cohorts acquired in early 2024 and turns slightly negative (−0.4% to −1.1%) for 2025 cohorts, when the euro was back near the base rate.
+- **Ratios:** under constant currency LTV:CAC equals the USD ratio; the gap to actual comes only from paying CAC in one month and earning margin over the next twelve. In the latest run it is 0.1 to 0.5%, so FX moves revenue and LTV per customer noticeably but barely moves the ratios.
 
 ### DAX measures
 
 ```dax
--- ===== Currency handling =====
-Selected Currency = SELECTEDVALUE(dim_currency_view[currency_view], "EUR_CONSTANT")
-Currency Symbol   = IF([Selected Currency] = "USD", "$", "€")
-
--- ===== Base totals (scorecard, mature cohorts, 12-month horizon; ALL excluded) =====
-Customers        = CALCULATE(SUM(fct_channel_scorecard[customers]),              fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Acquisition Cost = CALCULATE(SUM(fct_channel_scorecard[acquisition_cost_total]), fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-CM2 Total        = CALCULATE(SUM(fct_channel_scorecard[cm2_total]),              fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Gross Revenue    = CALCULATE(SUM(fct_channel_scorecard[gross_revenue_total]),    fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Net Revenue      = CALCULATE(SUM(fct_channel_scorecard[net_revenue_total]),      fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-COGS             = CALCULATE(SUM(fct_channel_scorecard[cogs_total]),             fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-COGS Recovered   = CALCULATE(SUM(fct_channel_scorecard[cogs_recovered_total]),   fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Payment Fees     = CALCULATE(SUM(fct_channel_scorecard[payment_fee_total]),      fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Shipping         = CALCULATE(SUM(fct_channel_scorecard[shipping_total]),         fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Packaging        = CALCULATE(SUM(fct_channel_scorecard[packaging_total]),        fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Return Costs     = CALCULATE(SUM(fct_channel_scorecard[return_cost_total]),      fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Orders           = CALCULATE(SUM(fct_channel_scorecard[orders_total]),           fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Items            = CALCULATE(SUM(fct_channel_scorecard[items_total]),            fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
-Returned Items   = CALCULATE(SUM(fct_channel_scorecard[returned_items_total]),   fct_channel_scorecard[acquisition_channel] <> "ALL", dim_currency_view[currency_view] = [Selected Currency])
 
 -- ===== KPIs (ratios of sums, never averages of ratios) =====
 CAC                 = DIVIDE([Acquisition Cost], [Customers])
