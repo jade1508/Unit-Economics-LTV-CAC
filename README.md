@@ -178,50 +178,6 @@ Tables loaded (BigQuery connector, Import mode): `fct_channel_scorecard`, `fct_c
 
 ### Layout
 
-```text
-PAGE 1 · Executive Overview
-┌──────────────┬────────────────────────────────────────────────────────────┐
-│ Currency ▼   │ Unit Economics | Executive Overview     [DAX headline box] │
-│ Mature range │                                                            │
-│              ├───────┬───────┬───────┬───────┬──────────┬────────┬────────┤
-│              │Blended│LTV₁₂ₘ │LTV:CAC│ CM2 % │Channels  │Paid    │Loss-   │
-│              │CAC    │(CM2)  │       │       │not paid  │back on │making  │
-│              │       │       │       │       │back      │1st ord.│#       │
-│              ├───────┴───────┴───────┴──┬────┴──────────┴────────┴────────┤
-│              │ LTV:CAC by channel,      │ CM1 % · CM2 % · CM3 % by        │
-│              │ coloured by status,      │ channel (the margin ladder)     │
-│              │ 3:1 reference line       │                                 │
-└──────────────┴──────────────────────────┴─────────────────────────────────┘
-
-PAGE 2 · Cohort Explorer
-┌──────────────┬────────────────────────────────────────────────────────────┐
-│ Currency ▼   │ Retention triangle (matrix   │ Cohort table, mature only:  │
-│ Channel ▼    │ heatmap): cohort month ×     │ CAC · LTV₁₂ₘ · LTV:CAC ·    │
-│ Is paid back │ months since acquisition     │ payback · status            │
-│ Is mature    ├──────────────────────────────┴─────────────────────────────┤
-│              │ Payback curve: cumulative CM2 per customer vs CAC per      │
-│              │ customer by month since acquisition (crossover = payback)  │
-└──────────────┴────────────────────────────────────────────────────────────┘
-
-PAGE 3 · What-If Simulator
-┌──────────────┬────────────────────────────────────────────────────────────┐
-│ Currency ▼   │ Sliders: Items per order Δ · Price Δ · Return Δ · CAC Δ    │
-│ Channel ▼    ├──────────────────────────────┬─────────────────────────────┤
-│              │ Current vs scenario:         │ Bridge (waterfall):         │
-│              │ LTV:CAC · LTV₁₂ₘ · CAC       │ current CM2 → price →       │
-│              │ + Max CAC at 3:1             │ basket → returns → scenario │
-└──────────────┴──────────────────────────────┴─────────────────────────────┘
-
-PAGE 4 · FX Impact (constant currency)
-┌──────────────┬────────────────────────────────────────────────────────────┐
-│ Month slicer │ Cards: net revenue at actual FX ·  │ Line: EUR per USD,    │
-│ (no currency │ at constant FX · FX effect € · %   │ actual vs constant    │
-│  slicer:     ├────────────────────────────────────┴───────────────────────┤
-│  page uses   │ CM2 at actual vs constant FX by cohort month + FX effect % │
-│  both views) │ Note: rates are real (ECB), business is synthetic          │
-└──────────────┴────────────────────────────────────────────────────────────┘
-```
-
 ### Page 1: Executive Overview
 
 - **Executive headline box** (DAX): blended LTV:CAC, number of loss-making channels, best and weakest channel.
