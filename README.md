@@ -176,7 +176,7 @@ Tables loaded (BigQuery connector, Import mode): `fct_channel_scorecard`, `fct_c
 
 > **Important:**
 > Every fact table holds each value three times (one per currency view). The currency slicer is therefore **single-select, required, default `EUR_CONSTANT`**, and every measure also pins the view with `Selected Currency`, so a missing selection can never triple a number.
-> In page 2 the Acquisition Channel slicer is therefore **single-select, required.
+> The Acquisition Channel slicer (page 2) is therefore also **single-select, required**.
 
 ### Layout
 
