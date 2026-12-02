@@ -147,17 +147,16 @@ Run in this order (all files are in [`sql/`](sql/)):
 
 ## 5. Dashboard (Power BI, 4 pages)
 
-### Screenshots
+**Executive Overview**
+<img width="1310" height="729" alt="image" src="https://github.com/user-attachments/assets/e5bee498-52d5-495b-8fd3-3cfb1eef2a1f" />
 
-| Executive Overview | Cohort Explorer |
-|---|---|
-| ![Executive Overview]<img width="1310" height="729" alt="image" src="https://github.com/user-attachments/assets/e5bee498-52d5-495b-8fd3-3cfb1eef2a1f" />
- | ![Cohort Explorer]<img width="1310" height="733" alt="image" src="https://github.com/user-attachments/assets/03c08129-7063-4fbf-b56c-9a5df8f49544" />
- |
-| **What-If Simulator** | **FX Impact** |
-| ![What-If Simulator]<img width="1305" height="723" alt="image" src="https://github.com/user-attachments/assets/9296d8ac-d393-4a80-b67a-9b531bfbb10d" />
- | ![FX Impact]<img width="1307" height="727" alt="image" src="https://github.com/user-attachments/assets/e073fc86-7e29-4846-a061-e2c442d0ea55" />
- |
+**Cohort Explorer**
+<img width="1310" height="733" alt="image" src="https://github.com/user-attachments/assets/03c08129-7063-4fbf-b56c-9a5df8f49544" />
+
+**What-If Simulator**
+<img width="1305" height="723" alt="image" src="https://github.com/user-attachments/assets/9296d8ac-d393-4a80-b67a-9b531bfbb10d" />
+
+**FX Impact**<img width="1307" height="727" alt="image" src="https://github.com/user-attachments/assets/e073fc86-7e29-4846-a061-e2c442d0ea55" />
 
 All pages share a left panel with the currency slicer (single-select, default `EUR_CONSTANT`) and a dynamic label showing the range of mature cohorts behind the numbers (measure `Mature Cohort Range`). The last mature cohort is **Oct 2025**: with data to Oct 2026, it is the newest cohort with a full 12-month window.
 
