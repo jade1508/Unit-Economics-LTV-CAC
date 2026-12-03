@@ -55,3 +55,4 @@ FROM `bigquery-public-data.thelook_ecommerce.order_items`;
 CREATE OR REPLACE TABLE unit_econ.stg_products AS
 SELECT id, cost, category, brand, department, retail_price, distribution_center_id
 FROM `bigquery-public-data.thelook_ecommerce.products`;
+-- updated
