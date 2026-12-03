@@ -1,4 +1,3 @@
--- 12_make_alert_query.sql
 -- Query for the Make.com "BigQuery > Execute a query" module (see docs/make_guide.md).
 -- Returns ONE row. flagged_channels = 0 means "nothing to report" (Make filter stops the scenario).
 -- Numbers are computed here, in SQL. The AI step only writes the narrative.
